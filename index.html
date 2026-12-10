@@ -13,9 +13,9 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="shell bar">
-      <a class="brand" href="#" aria-label="Portfolio home"><span class="mark" aria-hidden="true">&lt;/&gt;</span><span id="brand">Portfolio</span></a>
+      <a class="brand" href="index.html" data-profile-link aria-label="Portfolio home"><span class="mark" aria-hidden="true">&lt;/&gt;</span><span id="brand">Portfolio</span></a>
       <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
+        <a href="projects.html" data-profile-link>Projects</a>
         <a href="#about">About</a>
         <button class="outline" type="button" data-setup>Set up profile</button>
       </nav>
@@ -28,7 +28,7 @@
         <h1 id="name">Christos<br>Mestvirishvili<span>.</span></h1>
         <p class="lede" id="bio">A home for your open-source projects, experiments, and the ideas you’re building next.</p>
         <div class="actions">
-          <a class="primary" href="#projects">Explore projects</a>
+          <a class="primary" href="projects.html" data-profile-link>Explore projects</a>
           <a class="outline" id="github" hidden>GitHub profile</a>
         </div>
         <p id="load-status" class="status" role="status" hidden></p>
@@ -38,29 +38,16 @@
         <canvas id="orbit"></canvas>
       </div>
     </section>
-    <section class="projects" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">Selected projects</h2>
-        <span class="mono hint" id="project-label">Example projects</span>
+    <section class="projects-callout" id="projects" aria-labelledby="projects-title">
+      <div>
+        <h2 id="projects-title">Projects</h2>
+        <p>Browse my open-source projects and experiments.</p>
       </div>
-      <div class="project-grid" id="project-grid">
-        <article class="card">
-          <div class="cover cover-violet" aria-hidden="true"><span class="art-terminal">$_</span></div>
-          <div class="card-body"><p class="tag">Command-line tool</p><h3>Workspace Kit</h3><p>A small toolkit for getting a new development environment up and running.</p></div>
-        </article>
-        <article class="card">
-          <div class="cover cover-teal" aria-hidden="true"><span class="art-stack"></span></div>
-          <div class="card-body"><p class="tag">Web app</p><h3>Field Notes</h3><p>A lightweight notebook for collecting snippets, ideas, and useful links.</p></div>
-        </article>
-        <article class="card">
-          <div class="cover cover-rose" aria-hidden="true"><span class="art-pulse"></span></div>
-          <div class="card-body"><p class="tag">Experiment</p><h3>Signal Lab</h3><p>A playground for turning a stream of data into interactive visuals.</p></div>
-        </article>
-      </div>
+      <a class="primary" href="projects.html" data-profile-link>View projects <span aria-hidden="true">→</span></a>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <div><p id="about-copy">Add your GitHub username to show your public bio and recent repositories here.</p><p id="location" class="mono hint" hidden></p></div>
+      <div><p id="about-copy">I’m Christos Mestvirishvili, a developer who builds open-source projects and experiments.</p><p id="location" class="mono hint" hidden></p></div>
     </section>
   </main>
   <footer class="shell footer"><span id="footer-name">Developer Portfolio</span><a href="#">Back to top</a></footer>
