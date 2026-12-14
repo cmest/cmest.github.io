@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse Christos Mestvirishvili’s open-source projects and experiments.">
+  <meta name="description" content="Selected projects by Christos-Archil Mestvirishvili in LLM integration, retrieval-augmented generation, and CI/CD automation.">
   <meta name="theme-color" content="#10111d">
-  <title>Projects · Developer Portfolio</title>
+  <title>Projects · Christos-Archil Mestvirishvili</title>
   <link rel="stylesheet" href="style.css">
   <script src="portfolio.js" defer></script>
 </head>
@@ -13,11 +13,11 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="shell bar">
-      <a class="brand" href="index.html" data-profile-link aria-label="Portfolio home"><span class="mark" aria-hidden="true">&lt;/&gt;</span><span id="brand">Portfolio</span></a>
+      <a class="brand" href="index.html" data-profile-link aria-label="Portfolio home"><span class="mark" aria-hidden="true">&lt;/&gt;</span><span id="brand">Christos-Archil</span></a>
       <nav aria-label="Main navigation">
         <a href="index.html" data-profile-link>Home</a>
         <a href="projects.html" data-profile-link aria-current="page">Projects</a>
-        <button class="outline" type="button" data-setup>Set up profile</button>
+        <button class="outline" type="button" data-setup>Preview GitHub profile</button>
       </nav>
     </div>
   </header>
@@ -26,34 +26,55 @@
       <h1>Projects<span aria-hidden="true">.</span></h1>
       <a class="outline" id="github" href="https://github.com/cmest?tab=repositories">GitHub repositories</a>
     </div>
+    <section class="selected-projects" aria-labelledby="selected-title" data-owner-content>
+      <h2 id="selected-title">Selected technical projects</h2>
+      <div class="project-grid">
+        <article class="card">
+          <div class="cover cover-teal" aria-hidden="true"><span class="art-stack"></span></div>
+          <div class="card-body">
+            <p class="tag">Java · Spring Boot · In development</p>
+            <h3>LLM Integration &amp; RAG Architecture</h3>
+            <p>I’m developing an application to explore large language model integration and retrieval-augmented generation in enterprise software. The work covers retrieval pipelines, context management, embeddings, and vector databases.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover cover-violet" aria-hidden="true"><span class="art-terminal">$_</span></div>
+          <div class="card-body">
+            <p class="tag">Java · Maven · GitHub Actions</p>
+            <h3>CI/CD Automation</h3>
+            <p>I built a pipeline that runs application builds and tests on pushes and pull requests. I also explored workflow triggers, concurrency management, and branch-specific execution.</p>
+          </div>
+        </article>
+      </div>
+    </section>
     <p id="load-status" class="status" role="status" hidden></p>
-    <p id="project-label" class="mono hint" hidden></p>
+    <h2 id="project-label" hidden></h2>
     <div class="project-grid" id="project-grid"></div>
-    <template id="example-projects">
+    <template id="repository-cards">
       <article class="card">
         <div class="cover cover-violet" aria-hidden="true"><span class="art-terminal">$_</span></div>
-        <div class="card-body"><p class="tag">Command-line tool</p><h2>Workspace Kit</h2><p>A small toolkit for getting a new development environment up and running.</p></div>
+        <div class="card-body"><p class="tag"></p><h3></h3><p></p></div>
       </article>
       <article class="card">
         <div class="cover cover-teal" aria-hidden="true"><span class="art-stack"></span></div>
-        <div class="card-body"><p class="tag">Web app</p><h2>Field Notes</h2><p>A lightweight notebook for collecting snippets, ideas, and useful links.</p></div>
+        <div class="card-body"><p class="tag"></p><h3></h3><p></p></div>
       </article>
       <article class="card">
         <div class="cover cover-rose" aria-hidden="true"><span class="art-pulse"></span></div>
-        <div class="card-body"><p class="tag">Experiment</p><h2>Signal Lab</h2><p>A playground for turning a stream of data into interactive visuals.</p></div>
+        <div class="card-body"><p class="tag"></p><h3></h3><p></p></div>
       </article>
     </template>
     <noscript><p class="status">Use the GitHub repositories link to browse projects with JavaScript disabled.</p></noscript>
   </main>
-  <footer class="shell footer"><span id="footer-name">Developer Portfolio</span><a href="#">Back to top</a></footer>
+  <footer class="shell footer"><span id="footer-name">Christos-Archil Mestvirishvili</span><a href="#">Back to top</a></footer>
   <dialog id="setup">
     <form id="profile-form">
-      <div class="dialog-heading"><h2>Set up your profile</h2><button class="close outline" type="button" aria-label="Close">×</button></div>
+      <div class="dialog-heading"><h2>Preview a GitHub profile</h2><button class="close outline" type="button" aria-label="Close">×</button></div>
       <p>Enter a GitHub username to preview its public profile and repositories.<span id="share-hint" hidden> You can share the resulting URL.</span></p>
       <label for="username">GitHub username</label>
       <input id="username" name="username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39" required>
       <p class="status" id="form-status" role="status" hidden></p>
-      <div class="actions"><button class="primary" type="submit">Load profile</button><button class="outline" type="button" id="restore">Show example</button></div>
+      <div class="actions"><button class="primary" type="submit">Load profile</button><button class="outline" type="button" id="restore">Back to portfolio</button></div>
     </form>
   </dialog>
 </body>

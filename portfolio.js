@@ -3,16 +3,16 @@ const find = (id) => document.getElementById(id);
 const dialog = find("setup");
 const input = find("username");
 const grid = find("project-grid");
-const examples = find("example-projects")?.content;
+const cardTemplates = find("repository-cards")?.content;
 const initialTitle = document.title;
-const initialName = find("name")?.innerHTML;
-const initialBio = find("bio")?.textContent;
-const initialAbout = find("about-copy")?.textContent;
+const initialContent = ["brand", "footer-name", "handle", "name", "bio", "about-copy", "location"]
+  .map(find).filter(Boolean).map((element) => [element, element.innerHTML]);
+const ownerContent = document.querySelectorAll("[data-owner-content]");
 const github = find("github");
 const initialGitHubHref = github.getAttribute("href");
 const profileLinks = document.querySelectorAll("[data-profile-link]");
 const paths = Array.from(profileLinks, (link) => new URL(link.href));
-let activeUsername = "";
+let activeUsername = defaultUsername;
 const hosted = /^https?:/.test(location.href);
 find("share-hint").hidden = !hosted;
 
@@ -25,7 +25,8 @@ function updateAddress(username) {
   updateProfileLinks(username);
   if (!hosted) return;
   const url = new URL(location.href);
-  url.searchParams.set("github", username);
+  if (username === null) url.searchParams.delete("github");
+  else url.searchParams.set("github", username);
   history.replaceState(null, "", url);
 }
 
@@ -38,11 +39,11 @@ function updateProfileLinks(username) {
 }
 
 function repositoryCard(repo, index) {
-  const card = examples.children[index % examples.children.length].cloneNode(true);
+  const card = cardTemplates.children[index % cardTemplates.children.length].cloneNode(true);
   const link = document.createElement("a");
   link.href = "https://github.com/" + repo.full_name.split("/").map(encodeURIComponent).join("/");
   link.textContent = repo.name;
-  card.querySelector("h2").replaceChildren(link);
+  card.querySelector("h3").replaceChildren(link);
   card.querySelector(".tag").textContent = repo.language || "Repository";
   card.querySelector(".card-body p:last-child").textContent = repo.description || "View this project on GitHub.";
   return card;
@@ -51,6 +52,7 @@ function repositoryCard(repo, index) {
 function renderProfile(user, repos, repoError) {
   const name = user.name || user.login;
   const profileUrl = "https://github.com/" + encodeURIComponent(user.login);
+  ownerContent.forEach((element) => { element.hidden = true; });
   document.title = grid ? "Projects · " + name : name + " · Portfolio";
   find("brand").textContent = user.login;
   find("footer-name").textContent = name;
@@ -75,7 +77,7 @@ function renderProfile(user, repos, repoError) {
 
 function renderProjects(user, repos, repoError) {
   const recent = repos.filter((repo) => !repo.fork && !repo.archived && repo.name.toLowerCase() !== user.login.toLowerCase());
-  message(find("project-label"), recent.length ? "Public repositories" : "");
+  message(find("project-label"), "Public repositories");
   if (recent.length) {
     grid.replaceChildren(...recent.map(repositoryCard));
   } else {
@@ -107,13 +109,18 @@ async function loadProfile(username, status, fromDialog = false) {
   message(status, "Loading @" + username + "…");
   const path = "/users/" + encodeURIComponent(username);
   try {
-    const requests = [fetchGitHub(path, request.signal)];
-    if (grid) requests.push(fetchGitHub(path + "/repos?sort=pushed&per_page=100", request.signal));
-    const [profile, repositories] = await Promise.allSettled(requests);
+    const isOwner = username.toLowerCase() === defaultUsername;
+    const profileRequest = isOwner ? Promise.resolve({ login: defaultUsername }) : fetchGitHub(path, request.signal);
+    const repositoriesRequest = grid ? fetchGitHub(path + "/repos?sort=pushed&per_page=100", request.signal) : undefined;
+    const [profile, repositories] = await Promise.allSettled([profileRequest, repositoriesRequest]);
     if (pending !== request) return;
     if (request.signal.aborted) throw new Error("GitHub took too long to respond. Please try again.");
     if (profile.status === "rejected") throw profile.reason;
-    renderProfile(profile.value, repositories?.value ?? [], repositories?.status === "rejected");
+    if (isOwner) {
+      if (grid) renderProjects(profile.value, repositories.value ?? [], repositories.status === "rejected");
+    } else {
+      renderProfile(profile.value, repositories.value ?? [], repositories.status === "rejected");
+    }
     activeUsername = profile.value.login;
     if (fromDialog) updateAddress(activeUsername);
     message(status, "");
@@ -137,42 +144,46 @@ document.querySelector("[data-setup]").addEventListener("click", () => {
 dialog.querySelector(".close").addEventListener("click", () => dialog.close());
 find("profile-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  loadProfile(input.value.trim(), find("form-status"), true);
-});
-function showExample() {
-  pending?.abort();
-  pending = undefined;
-  activeUsername = "";
-  document.title = initialTitle;
-  find("brand").textContent = "Portfolio";
-  find("footer-name").textContent = "Developer Portfolio";
-  if (grid) {
-    github.href = initialGitHubHref;
-    message(find("project-label"), "Example projects");
-    grid.replaceChildren(examples.cloneNode(true));
+  const username = input.value.trim();
+  if (username.toLowerCase() === defaultUsername) {
+    restorePortfolio();
     return;
   }
-
-  find("handle").textContent = "Developer portfolio";
-  find("name").innerHTML = initialName;
-  find("bio").textContent = initialBio;
-  find("about-copy").textContent = initialAbout;
-  find("location").hidden = true;
-  github.hidden = true;
-}
-
-find("restore").addEventListener("click", () => {
-  showExample();
-  message(find("load-status"), "");
-  updateAddress("");
-  dialog.close();
+  loadProfile(username, find("form-status"), true);
 });
 
+function showPortfolio() {
+  pending?.abort();
+  pending = undefined;
+  activeUsername = defaultUsername;
+  document.title = initialTitle;
+  initialContent.forEach(([element, content]) => { element.innerHTML = content; });
+  ownerContent.forEach((element) => { element.hidden = false; });
+  github.href = initialGitHubHref;
+  message(find("load-status"), "");
+  if (grid) {
+    message(find("project-label"), "");
+    grid.replaceChildren();
+    loadProfile(defaultUsername, find("load-status"));
+  } else {
+    find("location").hidden = false;
+  }
+}
+
+function restorePortfolio() {
+  showPortfolio();
+  updateAddress(null);
+  dialog.close();
+}
+find("restore").addEventListener("click", restorePortfolio);
+
 const profileQuery = new URL(location.href).searchParams.get("github");
-const requestedUsername = profileQuery ?? (grid ? defaultUsername : "");
-updateProfileLinks(profileQuery);
-if (requestedUsername) loadProfile(requestedUsername, find("load-status"));
-else if (grid) showExample();
+if (profileQuery && profileQuery.toLowerCase() !== defaultUsername) {
+  updateProfileLinks(profileQuery);
+  loadProfile(profileQuery, find("load-status"));
+} else if (grid) {
+  showPortfolio();
+}
 
 // Draw a torus knot as a projected wireframe sized to its container.
 const art = find("hero-art");

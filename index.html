@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A personal developer portfolio and index of open-source projects.">
+  <meta name="description" content="Christos-Archil Mestvirishvili, software engineer in Thessaloniki, Greece, focused on enterprise applications, technical design, and architecture.">
   <meta name="theme-color" content="#10111d">
-  <title>Developer Portfolio</title>
+  <title>Christos-Archil Mestvirishvili · Software Engineer</title>
   <link rel="stylesheet" href="style.css">
   <script src="portfolio.js" defer></script>
 </head>
@@ -13,23 +13,23 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="shell bar">
-      <a class="brand" href="index.html" data-profile-link aria-label="Portfolio home"><span class="mark" aria-hidden="true">&lt;/&gt;</span><span id="brand">Portfolio</span></a>
+      <a class="brand" href="index.html" data-profile-link aria-label="Portfolio home"><span class="mark" aria-hidden="true">&lt;/&gt;</span><span id="brand">Christos-Archil</span></a>
       <nav aria-label="Main navigation">
         <a href="projects.html" data-profile-link>Projects</a>
         <a href="#about">About</a>
-        <button class="outline" type="button" data-setup>Set up profile</button>
+        <button class="outline" type="button" data-setup>Preview GitHub profile</button>
       </nav>
     </div>
   </header>
   <main class="shell" id="main">
     <section class="hero" aria-labelledby="name">
       <div class="intro">
-        <p class="eyebrow"><span aria-hidden="true"></span><span id="handle">Developer portfolio</span></p>
-        <h1 id="name">Christos<br>Mestvirishvili<span>.</span></h1>
-        <p class="lede" id="bio">A home for your open-source projects, experiments, and the ideas you’re building next.</p>
+        <p class="eyebrow"><span aria-hidden="true"></span><span id="handle">Software Engineer · Technical Design &amp; Architecture</span></p>
+        <h1 id="name">Christos-Archil Mestvirishvili<span aria-hidden="true">.</span></h1>
+        <p class="lede" id="bio">I build, integrate, and modernize enterprise applications. At Pfizer, I work on software that supports global clinical trial operations.</p>
         <div class="actions">
           <a class="primary" href="projects.html" data-profile-link>Explore projects</a>
-          <a class="outline" id="github" hidden>GitHub profile</a>
+          <a class="outline" id="github" href="https://github.com/cmest">GitHub profile</a>
         </div>
         <p id="load-status" class="status" role="status" hidden></p>
       </div>
@@ -38,27 +38,71 @@
         <canvas id="orbit"></canvas>
       </div>
     </section>
-    <section class="projects-callout" id="projects" aria-labelledby="projects-title">
+    <section class="projects-callout" id="projects" aria-labelledby="projects-title" data-owner-content>
       <div>
         <h2 id="projects-title">Projects</h2>
-        <p>Browse my open-source projects and experiments.</p>
+        <p>Explore my work with large language models, retrieval-augmented generation, and CI/CD automation.</p>
       </div>
       <a class="primary" href="projects.html" data-profile-link>View projects <span aria-hidden="true">→</span></a>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <div><p id="about-copy">I’m Christos Mestvirishvili, a developer who builds open-source projects and experiments.</p><p id="location" class="mono hint" hidden></p></div>
+      <div>
+        <p id="about-copy">I’m a full-stack software engineer with more than six years of experience across pharmaceutical, public-sector, and commercial environments. My work includes evaluating architectural trade-offs, modernizing enterprise systems, and validating AI-assisted code through review and testing.</p>
+        <p id="location" class="mono hint">Thessaloniki, Greece</p>
+        <div class="actions contact-links" data-owner-content>
+          <a class="outline" href="https://www.linkedin.com/in/christos-archil-mestvirishvili-ba922a1a8/">LinkedIn</a>
+          <a class="outline" href="mailto:chris.fiba7@gmail.com">Email</a>
+        </div>
+      </div>
+    </section>
+    <section class="about" aria-labelledby="experience-title" data-owner-content>
+      <h2 id="experience-title">Experience</h2>
+      <div class="resume-items">
+        <article>
+          <h3>Senior Associate, Software Engineer · Pfizer</h3>
+          <p class="mono hint">November 2022 – Present</p>
+          <p>I build features for an Interactive Response Technology (IRT) platform using Angular, TypeScript, Java, REST APIs, and SQL Server. I lead the Bootstrap 3 to 5 migration, assess design options for clinical visit scheduling, and have introduced Jest unit tests.</p>
+        </article>
+        <article>
+          <h3>Software Developer · Netcompany–Intrasoft</h3>
+          <p class="mono hint">November 2021 – November 2022</p>
+          <p>I contributed Java components, database features, and REST integrations to a European Commission financial audit platform for EU-funded research projects. I also supported releases through automated testing and defect resolution.</p>
+        </article>
+        <article>
+          <h3>Software Developer · OTS</h3>
+          <p class="mono hint">July 2020 – October 2021</p>
+          <p>I led the migration of a fleet management application from AngularJS to Angular 10 and from Spring Framework to Spring Boot. I also integrated open-source GPS tracking for vehicle location, mileage, speed, and fuel consumption.</p>
+        </article>
+      </div>
+    </section>
+    <section class="about" aria-labelledby="skills-title" data-owner-content>
+      <h2 id="skills-title">Technical skills</h2>
+      <div class="resume-items">
+        <p><strong>Backend and data.</strong> Java, Java EE, Spring Framework, Spring Boot, Hibernate, JPA, REST APIs, SQL Server, and MySQL.</p>
+        <p><strong>Frontend.</strong> Angular, AngularJS, TypeScript, Bootstrap, PrimeNG, SCSS, and CSS.</p>
+        <p><strong>Testing and delivery.</strong> Jest, automated testing, SonarQube, Maven, WildFly, Git, and GitHub Actions.</p>
+        <p><strong>AI-assisted development.</strong> AI coding assistants, custom AI skills, structured implementation workflows, and code verification.</p>
+      </div>
+    </section>
+    <section class="about" aria-labelledby="education-title" data-owner-content>
+      <h2 id="education-title">Education</h2>
+      <div class="resume-items">
+        <div><h3>BSc in Computer Science</h3><p>CITY College, University of Sheffield · 2019</p></div>
+        <p><strong>Additional training.</strong> Angular Material.</p>
+        <p><strong>Languages.</strong> Greek (native) and English (professional proficiency).</p>
+      </div>
     </section>
   </main>
-  <footer class="shell footer"><span id="footer-name">Developer Portfolio</span><a href="#">Back to top</a></footer>
+  <footer class="shell footer"><span id="footer-name">Christos-Archil Mestvirishvili</span><a href="#">Back to top</a></footer>
   <dialog id="setup">
     <form id="profile-form">
-      <div class="dialog-heading"><h2>Set up your profile</h2><button class="close outline" type="button" aria-label="Close">×</button></div>
+      <div class="dialog-heading"><h2>Preview a GitHub profile</h2><button class="close outline" type="button" aria-label="Close">×</button></div>
       <p>Enter a GitHub username to preview its public profile and repositories.<span id="share-hint" hidden> You can share the resulting URL.</span></p>
       <label for="username">GitHub username</label>
       <input id="username" name="username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39" required>
       <p class="status" id="form-status" role="status" hidden></p>
-      <div class="actions"><button class="primary" type="submit">Load profile</button><button class="outline" type="button" id="restore">Show example</button></div>
+      <div class="actions"><button class="primary" type="submit">Load profile</button><button class="outline" type="button" id="restore">Back to portfolio</button></div>
     </form>
   </dialog>
 </body>
